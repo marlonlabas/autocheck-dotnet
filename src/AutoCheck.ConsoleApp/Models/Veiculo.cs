@@ -25,7 +25,7 @@ namespace AutoCheck.ConsoleApp.Models
             VistoriaRealizada.Add(novoItem);
         }
 
-        public List<string> ObterChecklistObrigatorio()
+        public virtual List<string> ObterChecklistObrigatorio()
         {
             return new List<string>
             {
