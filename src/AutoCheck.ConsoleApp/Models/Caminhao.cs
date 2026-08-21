@@ -4,9 +4,9 @@ namespace AutoCheck.ConsoleApp.Models
 {
     public class Caminhao : Veiculo
     {
-        public int QuantidadeEixos {get; set; }
-        public double CapacidadeCargaToneladas {get; set; }
-        public Caminhao (string marca, string modelo, int ano, double quilomentragem, int quantidadeEixos, double capacidadeCargaToneladas) : base(marca, modelo, ano, quilomentragem)
+        public int QuantidadeEixos { get; set; }
+        public double CapacidadeCargaToneladas { get; set; }
+        public Caminhao(string marca, string modelo, int ano, double quilomentragem, int quantidadeEixos, double capacidadeCargaToneladas) : base(marca, modelo, ano, quilomentragem)
         {
             this.QuantidadeEixos = quantidadeEixos;
             this.CapacidadeCargaToneladas = capacidadeCargaToneladas;
@@ -22,6 +22,16 @@ namespace AutoCheck.ConsoleApp.Models
 
             return checklist;
 
+        }
+
+        public override string ObterTipoDescricao()
+        {
+            return "Caminhão";
+        }
+
+        public override string ObterAtributoEspecifico()
+        {
+            return QuantidadeEixos + " Eixos | Cap. Carga: " + CapacidadeCargaToneladas.ToString("N1") + " Toneladas";
         }
     }
 }

@@ -22,5 +22,14 @@ namespace AutoCheck.ConsoleApp.Models
 
             return checklist;
         }
+        public override string ObterTipoDescricao()
+        {
+            return "Carro";
+        }
+
+        public override string ObterAtributoEspecifico()
+        {
+            return QuantidadePortas + " Portas";
+        }
     }
 }

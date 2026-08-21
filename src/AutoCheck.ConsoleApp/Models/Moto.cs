@@ -22,5 +22,15 @@ namespace AutoCheck.ConsoleApp.Models
 
             return checklist;
         }
+
+        public override string ObterTipoDescricao()
+        {
+            return "Moto";
+        }
+
+        public override string ObterAtributoEspecifico()
+        {
+            return Cilindradas + " cc";
+        }
     }
 }

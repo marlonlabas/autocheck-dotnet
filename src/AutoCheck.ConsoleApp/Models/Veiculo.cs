@@ -35,5 +35,15 @@ namespace AutoCheck.ConsoleApp.Models
                 "Condições dos Pneus"
             };
         }
+
+        public virtual string ObterTipoDescricao()
+        {
+            return "Veículo";
+        }
+
+        public virtual string ObterAtributoEspecifico()
+        {
+            return "";
+        }
     }
 }
