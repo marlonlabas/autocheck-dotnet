@@ -31,7 +31,8 @@ namespace AutoCheck.ConsoleApp.Models
             {
                 "Nível de Óleo do Motor",
                 "Bateria e Sistema Elétrico",
-                "Documentação Regularizada"
+                "Documentação Regularizada",
+                "Condições dos Pneus"
             };
         }
     }
