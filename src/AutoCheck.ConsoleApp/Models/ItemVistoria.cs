@@ -10,9 +10,9 @@ namespace AutoCheck.ConsoleApp.Models
             get { return _status; }
             set
             {
-                if (value != "Bom" && value != "Regular" && value != "Ruim")
+                if (value != "BOM" && value != "REGULAR" && value != "RUIM")
                 {
-                    throw new ArgumentException("Status dever ser 'Bom', 'Regular' ou 'Ruim'");
+                    throw new ArgumentException("Status dever ser 'BOM', 'REGULAR' ou 'RUIM'");
                 }
                 _status = value;
             }
