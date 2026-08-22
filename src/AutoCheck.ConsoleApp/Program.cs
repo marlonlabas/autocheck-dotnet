@@ -144,10 +144,10 @@ namespace AutoCheck.ConsoleApp
                 Console.WriteLine("Nenhuma vistoria realizada até o momento.");
                 return;
             }
-
-            Console.WriteLine("===================================================================");
-            Console.WriteLine("                   AUTOCHECK .NET - MOTOR DE VISTORIA              ");
-            Console.WriteLine("===================================================================");
+            Console.WriteLine(".......................................................................................................");
+            Console.WriteLine("=======================================================================================================");
+            Console.WriteLine("==================                   AUTOCHECK .NET - MOTOR DE VISTORIA              ==================");
+            Console.WriteLine("=======================================================================================================");
 
             int numeroAtual = 1;
 
@@ -157,9 +157,10 @@ namespace AutoCheck.ConsoleApp
                 numeroAtual = numeroAtual + 1;
             }
 
-            Console.WriteLine("===================================================================");
-            Console.WriteLine("                   FIM DO PROCESSAMENTO DE VISTORIAS              ");
-            Console.WriteLine("===================================================================");
+            Console.WriteLine("=======================================================================================================");
+            Console.WriteLine("==================                   FIM DO PROCESSAMENTO DE VISTORIAS               ==================");
+            Console.WriteLine("=======================================================================================================");
+            Console.WriteLine(".......................................................................................................");
         }
 
         static void ImprimirRelatorioVeiculo(Veiculo veiculo, MotorVistoria motor, int numeroAtual, int totalVistorias)
@@ -172,9 +173,9 @@ namespace AutoCheck.ConsoleApp
             List<ItemVistoria> itensCriticos = motor.ObterItensCriticos(veiculo.VistoriaRealizada);
             List<ItemVistoria> itensAtencao = motor.ObterItensAtencao(veiculo.VistoriaRealizada);
 
-            Console.WriteLine("-------------------------------------------------------------------");
+            Console.WriteLine("------------------------------------------------------------------------------------------------------");
             Console.WriteLine($"[{numeroAtual}/{totalVistorias}] PROCESSANDO VISTORIA");
-            Console.WriteLine("-------------------------------------------------------------------");
+            Console.WriteLine("------------------------------------------------------------------------------------------------------");
 
             Console.WriteLine("> DADOS DO VEÍCULO:");
             Console.WriteLine($"  - Tipo: {veiculo.ObterTipoDescricao()}");
@@ -191,7 +192,7 @@ namespace AutoCheck.ConsoleApp
 
                 if (item.Status == "BOM")
                 {
-                    marcador = "[OK]";
+                    marcador = "[ OK ]";
                     pontos = 10;
                 }
                 else if (item.Status == "REGULAR")
@@ -208,6 +209,7 @@ namespace AutoCheck.ConsoleApp
                 Console.WriteLine($"  {marcador} {item.Nome.PadRight(35, '-') } Status: {item.Status} ({pontos} pts)");
             }
 
+            Console.WriteLine("------------------------------------------------------------------------------------------------------");
             Console.WriteLine("> RESUMO DA PONTUAÇÃO:");
             Console.WriteLine($"  - Pontuação Atingida: {pontuacaoObtida} de {pontuacaoMaxima} pontos possíveis");
             Console.WriteLine($"  - Percentual de Aprovação: {percentual:N1}%");
@@ -242,7 +244,7 @@ namespace AutoCheck.ConsoleApp
                 }
             }
 
-            Console.WriteLine("-------------------------------------------------------------------");
+            Console.WriteLine("------------------------------------------------------------------------------------------------------");
         }
     }
 }
