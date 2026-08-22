@@ -56,7 +56,65 @@ namespace AutoCheck.ConsoleApp
 
         static void RealizarNovaVistoria(List<Veiculo> vistorias)
         {
-            
+            Console.WriteLine();
+            Console.WriteLine("Qual o tipo de veículo? (1-Carro, 2-Moto, 3-Caminhão)");
+            string tipoEscolhido = Console.ReadLine();
+
+            Console.Write("Marca: ");
+            string marca = Console.ReadLine();
+
+            Console.Write("Modelo: ");
+            string modelo = Console.ReadLine();
+
+            Console.Write("Ano: ");
+            int ano = int.Parse(Console.ReadLine());
+
+            Console.Write("Quilometragem: ");
+            double quilometragem = double.Parse(Console.ReadLine());
+
+            Veiculo veiculoNovo = null;
+
+            if (tipoEscolhido == "1")
+            {
+                Console.Write("Quantidade de portas: ");
+                int quantidadePortas = int.Parse(Console.ReadLine());
+                veiculoNovo = new Carro(marca, modelo, ano, quilometragem, quantidadePortas);
+            }
+            else if (tipoEscolhido == "2")
+            {
+                Console.Write("Cilindradas: ");
+                int cilindradas = int.Parse(Console.ReadLine());
+                veiculoNovo = new Moto(marca, modelo, ano, quilometragem, cilindradas);
+            }
+            else if (tipoEscolhido == "3")
+            {
+                Console.Write("Quantidade de eixos: ");
+                int quantidadeEixos = int.Parse(Console.ReadLine());
+                Console.Write("Capacidade de carga (toneladas): ");
+                double capacidadeCarga = double.Parse(Console.ReadLine());
+                veiculoNovo = new Caminhao(marca, modelo, ano, quilometragem, quantidadeEixos, capacidadeCarga);
+            }
+            else
+            {
+                Console.WriteLine("Tipo inválido. Vistoria cancelada.");
+                return;
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Agora vamos preencher o checklist de vistoria.");
+
+            List<string> checklist = veiculoNovo.ObterChecklistObrigatorio();
+
+            foreach (string nomeItem in checklist)
+            {
+                string status = SolicitarStatusItem(nomeItem);
+                veiculoNovo.AdicionarItemVistoriado(nomeItem, status);
+            }
+
+            vistorias.Add(veiculoNovo);
+
+            Console.WriteLine();
+            Console.WriteLine("Vistoria registrada com sucesso!");
         }
 
         static string SolicitarStatusItem(string nomeItem)
