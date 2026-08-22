@@ -45,12 +45,15 @@ namespace AutoCheck.ConsoleApp
         static void ExibirMenu()
         {
             Console.WriteLine();
-            Console.WriteLine("===================================================================");
-            Console.WriteLine("                   AUTOCHECK .NET - MOTOR DE VISTORIA              ");
-            Console.WriteLine("===================================================================");
+            Console.WriteLine(".......................................................................................................");
+            Console.WriteLine("=======================================================================================================");
+            Console.WriteLine("==================                   AUTOCHECK .NET - MOTOR DE VISTORIA              ==================");
+            Console.WriteLine("=======================================================================================================");
+            Console.WriteLine();
             Console.WriteLine("1 - Realizar Nova Vistoria");
             Console.WriteLine("2 - Exibir Relatório das Vistorias");
             Console.WriteLine("0 - Sair");
+            Console.WriteLine();
             Console.Write("Escolha uma opção: ");
         }
 
