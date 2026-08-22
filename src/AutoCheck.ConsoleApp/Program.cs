@@ -137,7 +137,29 @@ namespace AutoCheck.ConsoleApp
 
         static void ExibirRelatorioVistorias(List<Veiculo> vistorias, MotorVistoria motor)
         {
-            
+            Console.WriteLine();
+
+            if (vistorias.Count == 0)
+            {
+                Console.WriteLine("Nenhuma vistoria realizada até o momento.");
+                return;
+            }
+
+            Console.WriteLine("===================================================================");
+            Console.WriteLine("                   AUTOCHECK .NET - MOTOR DE VISTORIA              ");
+            Console.WriteLine("===================================================================");
+
+            int numeroAtual = 1;
+
+            foreach (Veiculo veiculo in vistorias)
+            {
+                ImprimirRelatorioVeiculo(veiculo, motor, numeroAtual, vistorias.Count);
+                numeroAtual = numeroAtual + 1;
+            }
+
+            Console.WriteLine("===================================================================");
+            Console.WriteLine("                   FIM DO PROCESSAMENTO DE VISTORIAS              ");
+            Console.WriteLine("===================================================================");
         }
 
         static void ImprimirRelatorioVeiculo(Veiculo veiculo, MotorVistoria motor, int numeroAtual, int totalVistorias)
