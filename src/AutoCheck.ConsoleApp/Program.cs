@@ -45,10 +45,12 @@ namespace AutoCheck.ConsoleApp
         static void ExibirMenu()
         {
             Console.WriteLine();
+            Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine(".......................................................................................................");
             Console.WriteLine("=======================================================================================================");
             Console.WriteLine("==================                   AUTOCHECK .NET - MOTOR DE VISTORIA              ==================");
             Console.WriteLine("=======================================================================================================");
+            Console.ResetColor();
             Console.WriteLine();
             Console.WriteLine("1 - Realizar Nova Vistoria");
             Console.WriteLine("2 - Exibir Relatório das Vistorias");
