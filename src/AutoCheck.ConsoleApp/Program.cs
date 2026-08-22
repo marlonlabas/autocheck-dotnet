@@ -121,16 +121,16 @@ namespace AutoCheck.ConsoleApp
         {
             while (true)
             {
-                Console.Write($"Status do item '{nomeItem}' (BOM/REGULAR/RUIM): ");
+                Console.Write($"Status do item '{nomeItem}' (BOM/REGULAR/RUIM/AUSENTE): ");
                 string status = Console.ReadLine().Trim();
 
-                if (status.Equals("BOM", StringComparison.OrdinalIgnoreCase) || status.Equals("REGULAR", StringComparison.OrdinalIgnoreCase) || status.Equals("RUIM", StringComparison.OrdinalIgnoreCase))
+                if (status.Equals("BOM", StringComparison.OrdinalIgnoreCase) || status.Equals("REGULAR", StringComparison.OrdinalIgnoreCase) || status.Equals("RUIM", StringComparison.OrdinalIgnoreCase) || status.Equals("AUSENTE", StringComparison.OrdinalIgnoreCase))
                 {
                     return status;
                 }
                 else
                 {
-                    Console.WriteLine("Status inválido. Por favor, digite 'BOM', 'REGULAR' ou 'RUIM'.");
+                    Console.WriteLine("Status inválido. Por favor, digite 'BOM', 'REGULAR', 'RUIM' ou 'AUSENTE'.");
                 }
             }
         }
@@ -186,26 +186,26 @@ namespace AutoCheck.ConsoleApp
 
             foreach (ItemVistoria item in veiculo.VistoriaRealizada)
             {
-                string marcador;
-                int pontos;
+                string marcador = "[ ? ]";
+                int pontos = 0;
 
-                if (item.Status == "Bom")
+                if (item.Status == "BOM")
                 {
                     marcador = "[OK]";
                     pontos = 10;
                 }
-                else if (item.Status == "Regular")
+                else if (item.Status == "REGULAR")
                 {
                     marcador = "[ ! ]";
                     pontos = 5;
                 }
-                else
+                else if (item.Status == "RUIM" || item.Status == "AUSENTE")
                 {
                     marcador = "[ X ]";
                     pontos = 0;
                 }
 
-                Console.WriteLine($"  {marcador} {item.Nome.PadRight(35, '-')} Status: {item.Status} ({pontos} pts)");
+                Console.WriteLine($"  {marcador} {item.Nome.PadRight(35, '-') } Status: {item.Status} ({pontos} pts)");
             }
 
             Console.WriteLine("> RESUMO DA PONTUAÇÃO:");
