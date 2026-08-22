@@ -19,7 +19,7 @@ namespace AutoCheck.ConsoleApp.Services
                 {
                     pontuacaoTotal = pontuacaoTotal + 5;
                 }
-                else if (item.Status == "RUIM")
+                else if (item.Status == "RUIM" || item.Status == "AUSENTE")
                 {
                     pontuacaoTotal = pontuacaoTotal + 0;
                 }
@@ -65,7 +65,7 @@ namespace AutoCheck.ConsoleApp.Services
 
             foreach (ItemVistoria item in itens)
             {
-                if (item.Status == "RUIM")
+                if (item.Status == "RUIM" || item.Status == "AUSENTE")
                 {
                     criticos.Add(item);
                 }

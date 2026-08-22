@@ -122,7 +122,7 @@ namespace AutoCheck.ConsoleApp
             while (true)
             {
                 Console.Write($"Status do item '{nomeItem}' (BOM/REGULAR/RUIM/AUSENTE): ");
-                string status = Console.ReadLine().Trim();
+                string status = Console.ReadLine().ToUpper().Trim();
 
                 if (status.Equals("BOM", StringComparison.OrdinalIgnoreCase) || status.Equals("REGULAR", StringComparison.OrdinalIgnoreCase) || status.Equals("RUIM", StringComparison.OrdinalIgnoreCase) || status.Equals("AUSENTE", StringComparison.OrdinalIgnoreCase))
                 {
