@@ -45,7 +45,7 @@ namespace AutoCheck.ConsoleApp
         static void ExibirMenu()
         {
             Console.WriteLine();
-            Console.ForegroundColor = ConsoleColor.Green;
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
             Console.WriteLine(".......................................................................................................");
             Console.WriteLine("=======================================================================================================");
             Console.WriteLine("==================                   AUTOCHECK .NET - MOTOR DE VISTORIA              ==================");
@@ -56,7 +56,9 @@ namespace AutoCheck.ConsoleApp
             Console.WriteLine("2 - Exibir Relatório das Vistorias");
             Console.WriteLine("0 - Sair");
             Console.WriteLine();
+            Console.ForegroundColor = ConsoleColor.Yellow;
             Console.Write("Escolha uma opção: ");
+            Console.ResetColor();
         }
 
         static void RealizarNovaVistoria(List<Veiculo> vistorias)
@@ -149,10 +151,12 @@ namespace AutoCheck.ConsoleApp
                 Console.WriteLine("Nenhuma vistoria realizada até o momento.");
                 return;
             }
+            Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine(".......................................................................................................");
             Console.WriteLine("=======================================================================================================");
-            Console.WriteLine("==================                   AUTOCHECK .NET - MOTOR DE VISTORIA              ==================");
+            Console.WriteLine("========================                   RELATÓRIO DE VISTORIA              =========================");
             Console.WriteLine("=======================================================================================================");
+            Console.ResetColor();
 
             int numeroAtual = 1;
 
@@ -162,10 +166,12 @@ namespace AutoCheck.ConsoleApp
                 numeroAtual = numeroAtual + 1;
             }
 
+            Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine("=======================================================================================================");
-            Console.WriteLine("==================                   FIM DO PROCESSAMENTO DE VISTORIAS               ==================");
+            Console.WriteLine("====================                   FIM DO RELATÓRIO DE VISTORIAS               ====================");
             Console.WriteLine("=======================================================================================================");
             Console.WriteLine(".......................................................................................................");
+            Console.ResetColor();
         }
 
         static void ImprimirRelatorioVeiculo(Veiculo veiculo, MotorVistoria motor, int numeroAtual, int totalVistorias)
