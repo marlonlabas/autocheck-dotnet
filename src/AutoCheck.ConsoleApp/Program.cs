@@ -119,7 +119,20 @@ namespace AutoCheck.ConsoleApp
 
         static string SolicitarStatusItem(string nomeItem)
         {
-           
+            while (true)
+            {
+                Console.Write($"Status do item '{nomeItem}' (BOM/REGULAR/RUIM): ");
+                string status = Console.ReadLine().Trim();
+
+                if (status.Equals("BOM", StringComparison.OrdinalIgnoreCase) || status.Equals("REGULAR", StringComparison.OrdinalIgnoreCase) || status.Equals("RUIM", StringComparison.OrdinalIgnoreCase))
+                {
+                    return status;
+                }
+                else
+                {
+                    Console.WriteLine("Status inválido. Por favor, digite 'BOM', 'REGULAR' ou 'RUIM'.");
+                }
+            }
         }
 
         static void ExibirRelatorioVistorias(List<Veiculo> vistorias, MotorVistoria motor)
