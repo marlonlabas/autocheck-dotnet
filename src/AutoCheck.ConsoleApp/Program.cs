@@ -17,7 +17,7 @@ namespace AutoCheck.ConsoleApp
 
             bool continuarExecutando = true;
 
-            while (continuarExecutando)
+            do
             {
                 ExibirMenu();
                 string opcaoEscolhida = Console.ReadLine();
@@ -33,13 +33,16 @@ namespace AutoCheck.ConsoleApp
                 else if (opcaoEscolhida == "0")
                 {
                     continuarExecutando = false;
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("Encerrando o AutoCheck. Até a próxima!");
+                    Console.ResetColor();
                 }
                 else
                 {
                     Console.WriteLine("Opção inválida. Tente novamente.");
                 }
-            }
+
+            } while (continuarExecutando);
         }
 
         static void ExibirMenu()
@@ -217,7 +220,7 @@ namespace AutoCheck.ConsoleApp
                     pontos = 0;
                 }
 
-                Console.WriteLine($"  {marcador} {item.Nome.PadRight(35, '-') } Status: {item.Status} ({pontos} pts)");
+                Console.WriteLine($"  {marcador} {item.Nome.PadRight(35, '-')} Status: {item.Status} ({pontos} pts)");
             }
 
             Console.WriteLine("------------------------------------------------------------------------------------------------------");
