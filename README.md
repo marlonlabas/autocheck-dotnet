@@ -30,6 +30,7 @@ Ao rodar, o menu principal será exibido no terminal com as opções de cadastra
 | Bom     | 10     |
 | Regular | 5      |
 | Ruim    | 0      |
+| Ausente | 0      |
 
 **Percentual de aprovação.** Calculado como (pontuação obtida ÷ pontuação máxima possível) × 100, onde a pontuação máxima é sempre `quantidade de itens × 10`.
 
@@ -58,3 +59,29 @@ autocheck-dotnet/
 │       │   └── MotorVistoria.cs
 │       └── AutoCheck.ConsoleApp.csproj
 ├── README.md
+
+## 💡 Conceitos de POO aplicados
+
+| Conceito         | Onde foi aplicado |
+|--------------------------------------|
+
+**Encapsulamento**
+
+-- Na classe ItemVistoria o campo real (_status) é private, inacessível de fora da classe. A única porta de entrada é a propriedade Status, cujo set valida o valor antes de aceitar (só permite "Bom", "Regular", "Ruim" ou "Ausente"). Isso impede que qualquer parte do programa deixe um ItemVistoria num estado inválido — a classe protege sua própria integridade.
+-- Na classe Veiculo o método AdicionarItemVistoriado também é uma forma de evitar que o código externo manipule a lista de itens diretamente. A classe oferece um método específico que encapsula esse processo — cria o ItemVistoria e adiciona à lista internamente. Isso mantém a responsabilidade de adicionar os itens dentro da própria classe Veiculo.
+
+**Herança**
+
+**Polimorfismo**
+
+**Construtores**
+
+**Coleções**
+
+
+## 🖥️ Arquitetura
+
+Este é um sistema que não precisa de internet: toda a lógica (entrada de dados, cálculo e exibição) roda em um único processo de console, sem separação cliente-servidor. A separação que existe é interna, entre `Models` (dados), `Services` (regras de negócio) e `Program.cs` (interface com o usuário).
+
+## 🎥 Vídeo de apresentação
+
