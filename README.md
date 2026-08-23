@@ -62,13 +62,10 @@ autocheck-dotnet/
 
 ## 💡 Conceitos de POO aplicados
 
-| Conceito         | Onde foi aplicado |
-|--------------------------------------|
-
 **Encapsulamento**
 
--- Na classe ItemVistoria o campo real (_status) é private, inacessível de fora da classe. A única porta de entrada é a propriedade Status, cujo set valida o valor antes de aceitar (só permite "Bom", "Regular", "Ruim" ou "Ausente"). Isso impede que qualquer parte do programa deixe um ItemVistoria num estado inválido — a classe protege sua própria integridade.
--- Na classe Veiculo o método AdicionarItemVistoriado também é uma forma de evitar que o código externo manipule a lista de itens diretamente. A classe oferece um método específico que encapsula esse processo — cria o ItemVistoria e adiciona à lista internamente. Isso mantém a responsabilidade de adicionar os itens dentro da própria classe Veiculo.
+- Na classe ItemVistoria o campo real (_status) é private, inacessível de fora da classe. A única porta de entrada é a propriedade Status, cujo set valida o valor antes de aceitar (só permite "Bom", "Regular", "Ruim" ou "Ausente"). Isso impede que qualquer parte do programa deixe um ItemVistoria num estado inválido — a classe protege sua própria integridade.
+- Na classe Veiculo o método AdicionarItemVistoriado também é uma forma de evitar que o código externo manipule a lista de itens diretamente. A classe oferece um método específico que encapsula esse processo — cria o ItemVistoria e adiciona à lista internamente. Isso mantém a responsabilidade de adicionar os itens dentro da própria classe Veiculo.
 
 **Herança**
 
