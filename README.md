@@ -69,7 +69,11 @@ autocheck-dotnet/
 
 **Herança**
 
+- Nesse sistema as classes "Carro, Moto e Caminhao" herdaram as propriedades (Marca, Modelo, Ano, Quilometragem e VistoriaRealizada) e o método AdicionarItemVistoriado da classe "Veiculo". Desta forma, aquelas classes puderam reaproveitar parte da estrutura evitando reescrever esses trechos do código da classe "pai" Veiculo.
+
 **Polimorfismo**
+
+
 
 **Construtores**
 
