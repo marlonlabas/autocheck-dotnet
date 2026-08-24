@@ -38,13 +38,14 @@ Ao rodar, o menu principal será exibido no terminal com as opções de cadastra
 **Classificação final:**
 
 | Percentual | Classificação              |
-|------------|-----------------------------|
+|------------|----------------------------|
 | 90% – 100% | Aprovado com Excelência    |
 | 60% – 89%  | Aprovado com Apontamentos  |
 | 0% – 59%   | Reprovado na Vistoria      |
 
 ## 🏗️ Estrutura do projeto
 
+```
 autocheck-dotnet/
 ├── src/
 │   └── AutoCheck.ConsoleApp/
@@ -59,26 +60,36 @@ autocheck-dotnet/
 │       │   └── MotorVistoria.cs
 │       └── AutoCheck.ConsoleApp.csproj
 ├── README.md
+```
 
 ## 💡 Conceitos de POO aplicados
 
 **Encapsulamento**
 
 - Na classe ItemVistoria o campo real (_status) é private, inacessível de fora da classe. A única porta de entrada é a propriedade Status, cujo set valida o valor antes de aceitar (só permite "Bom", "Regular", "Ruim" ou "Ausente"). Isso impede que qualquer parte do programa deixe um ItemVistoria num estado inválido — a classe protege sua própria integridade.
-- Na classe Veiculo o método AdicionarItemVistoriado também é uma forma de evitar que o código externo manipule a lista de itens diretamente. A classe oferece um método específico que encapsula esse processo — cria o ItemVistoria e adiciona à lista internamente. Isso mantém a responsabilidade de adicionar os itens dentro da própria classe Veiculo.
+- Na classe Veiculo o método AdicionarItemVistoriado() também é uma forma de evitar que o código externo manipule a lista de itens diretamente. A classe oferece um método específico que encapsula esse processo — cria o ItemVistoria e adiciona à lista internamente. Isso mantém a responsabilidade de adicionar os itens dentro da própria classe Veiculo.
 
 **Herança**
 
-- Nesse sistema as classes "Carro, Moto e Caminhao" herdaram as propriedades (Marca, Modelo, Ano, Quilometragem e VistoriaRealizada) e o método AdicionarItemVistoriado da classe "Veiculo". Desta forma, aquelas classes puderam reaproveitar parte da estrutura evitando reescrever esses trechos do código da classe "pai" Veiculo.
+- Nesse sistema as classes "Carro, Moto e Caminhao" herdaram as propriedades (Marca, Modelo, Ano, Quilometragem e VistoriaRealizada) e o método AdicionarItemVistoriado() da classe "Veiculo". Desta forma, aquelas classes puderam reaproveitar parte da estrutura evitando reescrever esses trechos do código da classe "pai" Veiculo.
 
 **Polimorfismo**
 
-
+- O polimorfismo foi utilizado nos métodos ObterChecklistObrigatorio(), ObterTipoDescricao() e ObterAtributoEspecifico() da classe Veiculo. Nesta classe esses métodos estão marcados como "virtual", já nas classes Carro, Moto e Caminhao eles aparecem marcados como "override". Desta forma, o C# decide, em tempo de execução, qual versão desses métodos rodar de acordo com o "veículo real", não com o tipo declarado da variável. Isso só é possível porque esses métodos foram marcados "virtual" na classe base e "override" nas subclasses. 
+- No sistema, o método ObterChecklistObrigatorio() é sobrescrito em cada classe reaproveitando a lista genérica via base.ObterChecklistObrigatorio() e adicionando sua lista específica de itens de checklist.
+- Da mesma forma, o método ObterTipoDescricao() retorna o tipo de veículo ("Carro", "Moto", "Caminhão") e o método ObterAtributoEspecifico() retorna o(s) atributo(s) específico(s) ("4 Portas","150 cc", "3 Eixos | Cap. Carga: 30,0 Toneladas").
+- Em Program.cs no método RealizarNovaVistoria() também foi usado o polimorfirmo ao declarar "veiculoNovo" como "Veiculo" e logo na sequência fazê-lo receber "Carro, Moto ou Caminhao" de acordo com a escolha do usuário no menu. Sem polimorfismo, toda vez que o sistema precisasse do checklist ou dos dados de exibição, teria que existir um código que verificasse qual tipo de veículo. Isso dificultaria a manutenção do código no caso de adição de novos tipos de veículos (ônibus, motorhome, etc.).
 
 **Construtores**
 
+- Todo os objetos do sistema — item de vistoria ou veículo de qualquer tipo — nascem através de um construtor que recebe os dados obrigatórios e garante que os objetos já comecem num estado consistente, e as subclasses reaproveitam o construtor da classe base em vez de duplicar essa lógica.
+
 **Coleções**
 
+Coleções são estruturas de dados que guardam múltiplos valores agrupados, permitindo percorrer, adicionar e remover itens sem precisar de uma variável separada pra cada elemento. As coleções utilizadas no projeto:
+- List<ItemVistoria> - que guarda todos os itens já avaliados naquele veículo específico.
+- List<Veiculo> - guarda todas as vistorias já cadastradas no menu, uma por veículo processado.
+- List<string> - a lista de nomes dos itens obrigatórios de cada tipo de veículo.
 
 ## 🖥️ Arquitetura
 
