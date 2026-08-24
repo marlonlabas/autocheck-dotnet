@@ -87,9 +87,9 @@ autocheck-dotnet/
 **Coleções**
 
 Coleções são estruturas de dados que guardam múltiplos valores agrupados, permitindo percorrer, adicionar e remover itens sem precisar de uma variável separada pra cada elemento. As coleções utilizadas no projeto:
-- List<ItemVistoria> - que guarda todos os itens já avaliados naquele veículo específico.
-- List<Veiculo> - guarda todas as vistorias já cadastradas no menu, uma por veículo processado.
-- List<string> - a lista de nomes dos itens obrigatórios de cada tipo de veículo.
+- List < ItemVistoria > - que guarda todos os itens já avaliados naquele veículo específico.
+- List < Veiculo > - guarda todas as vistorias já cadastradas no menu, uma por veículo processado.
+- List < string > - a lista de nomes dos itens obrigatórios de cada tipo de veículo.
 
 ## 🖥️ Arquitetura
 
