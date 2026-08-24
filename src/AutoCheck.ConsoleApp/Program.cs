@@ -187,16 +187,18 @@ namespace AutoCheck.ConsoleApp
             List<ItemVistoria> itensCriticos = motor.ObterItensCriticos(veiculo.VistoriaRealizada);
             List<ItemVistoria> itensAtencao = motor.ObterItensAtencao(veiculo.VistoriaRealizada);
 
+            Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine("------------------------------------------------------------------------------------------------------");
             Console.WriteLine($"[{numeroAtual}/{totalVistorias}] PROCESSANDO VISTORIA");
             Console.WriteLine("------------------------------------------------------------------------------------------------------");
-
+            Console.ResetColor();
+            Console.WriteLine();
             Console.WriteLine("> DADOS DO VEÍCULO:");
             Console.WriteLine($"  - Tipo: {veiculo.ObterTipoDescricao()}");
             Console.WriteLine($"  - Modelo: {veiculo.Marca} {veiculo.Modelo}");
             Console.WriteLine($"  - Ano: {veiculo.Ano} | Quilometragem: {veiculo.Quilometragem:N0} km");
             Console.WriteLine($"  - Atributo Específico: {veiculo.ObterAtributoEspecifico()}");
-
+            Console.WriteLine();
             Console.WriteLine($"> AVALIAÇÃO DOS ITENS INSPECIONADOS ({veiculo.VistoriaRealizada.Count} ITENS):");
 
             foreach (ItemVistoria item in veiculo.VistoriaRealizada)
@@ -222,42 +224,49 @@ namespace AutoCheck.ConsoleApp
 
                 Console.WriteLine($"  {marcador} {item.Nome.PadRight(35, '-')} Status: {item.Status} ({pontos} pts)");
             }
-
-            Console.WriteLine("------------------------------------------------------------------------------------------------------");
+            Console.WriteLine();
             Console.WriteLine("> RESUMO DA PONTUAÇÃO:");
             Console.WriteLine($"  - Pontuação Atingida: {pontuacaoObtida} de {pontuacaoMaxima} pontos possíveis");
             Console.WriteLine($"  - Percentual de Aprovação: {percentual:N1}%");
             Console.WriteLine($"  - Classificação Final: [ {classificacao.ToUpper()} ]");
-
+            Console.WriteLine();
             Console.WriteLine("> RELATÓRIO DE MANUTENÇÃO E RECOMENDAÇÕES DA OFICINA:");
 
             if (itensCriticos.Count == 0 && itensAtencao.Count == 0)
             {
+                Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine("Nenhuma pendência mecânica identificada. Veículo liberado para operação!");
+                Console.ResetColor();
             }
             else
             {
                 if (itensCriticos.Count > 0)
                 {
+                    Console.WriteLine();
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("ITENS CRÍTICOS / REPROVADOS (AÇÃO IMEDIATA):");
                     List<string> textosCriticos = motor.GerarTextoRecomendacoes(itensCriticos);
                     foreach (string texto in textosCriticos)
                     {
                         Console.WriteLine("     - " + texto);
                     }
+                    Console.ResetColor();
                 }
 
                 if (itensAtencao.Count > 0)
                 {
+                    Console.WriteLine();
+                    Console.ForegroundColor = ConsoleColor.Yellow;
                     Console.WriteLine("ITENS DE ATENÇÃO (REVISÃO PREVENTIVA):");
                     List<string> textosAtencao = motor.GerarTextoRecomendacoes(itensAtencao);
                     foreach (string texto in textosAtencao)
                     {
                         Console.WriteLine("     - " + texto);
                     }
+                    Console.ResetColor();
                 }
             }
-
+            Console.WriteLine();
             Console.WriteLine("------------------------------------------------------------------------------------------------------");
         }
     }
