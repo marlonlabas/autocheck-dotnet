@@ -1,10 +1,10 @@
 # AutoCheck.ConsoleApp — Motor de Vistoria Veicular
 
-## 🎯 Objetivo do sistema
+## Objetivo do sistema
 
 Trata-se de uma engine via Console Application em C# que recebe a inspeção técnica de um veículo, aplica as regras do Checklist de Vistoria, calcula a pontuação final de aproveitamento, classifica a situação do veículo e emite um relatório detalhado com os serviços recomendados para a oficina.
 
-## 🚀 Como executar
+## Como executar
 
 Pré-requisitos: [.NET SDK 8.0](https://dotnet.microsoft.com/download) ou superior instalado.
 
@@ -21,7 +21,7 @@ dotnet run
 
 Ao rodar, o menu principal será exibido no terminal com as opções de cadastrar uma nova vistoria (1), ver o relatório das vistorias já realizadas (2) ou sair (0).
 
-## 🧮 Regras de negócio
+## Regras de negócio
 
 **Pontuação por item.** Cada item do checklist recebe uma nota conforme o status avaliado pelo técnico:
 
@@ -43,7 +43,7 @@ Ao rodar, o menu principal será exibido no terminal com as opções de cadastra
 | 60% – 89%  | Aprovado com Apontamentos  |
 | 0% – 59%   | Reprovado na Vistoria      |
 
-## 🏗️ Estrutura do projeto
+## Estrutura do projeto
 
 ```
 autocheck-dotnet/
@@ -62,7 +62,7 @@ autocheck-dotnet/
 ├── README.md
 ```
 
-## 💡 Conceitos de POO aplicados
+## Conceitos de POO aplicados
 
 **Encapsulamento**
 
@@ -91,9 +91,9 @@ Coleções são estruturas de dados que guardam múltiplos valores agrupados, pe
 - List < Veiculo > - guarda todas as vistorias já cadastradas no menu, uma por veículo processado.
 - List < string > - a lista de nomes dos itens obrigatórios de cada tipo de veículo.
 
-## 🖥️ Arquitetura
+## Arquitetura
 
 Este é um sistema que não precisa de internet: toda a lógica (entrada de dados, cálculo e exibição) roda em um único processo de console, sem separação cliente-servidor. A separação que existe é interna, entre `Models` (dados), `Services` (regras de negócio) e `Program.cs` (interface com o usuário).
 
-## 🎥 Vídeo de apresentação
+## Vídeo de apresentação
 
