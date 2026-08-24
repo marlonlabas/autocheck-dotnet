@@ -64,11 +64,32 @@ namespace AutoCheck.ConsoleApp
             Console.ResetColor();
         }
 
+        static string SolicitarTipoVeiculo()
+        {
+            string tipo = "";
+            bool tipoValido = false;
+
+            while (!tipoValido)
+            {
+                Console.WriteLine("Qual o tipo de veículo? (1-Carro, 2-Moto, 3-Caminhão)");
+                tipo = Console.ReadLine();
+
+                if (tipo == "1" || tipo == "2" || tipo == "3")
+                {
+                    tipoValido = true;
+                }
+                else
+                {
+                    Console.WriteLine("Opção inválida. Digite 1, 2 ou 3.");
+                }
+            }
+
+            return tipo;
+        }
         static void RealizarNovaVistoria(List<Veiculo> vistorias)
         {
             Console.WriteLine();
-            Console.WriteLine("Qual o tipo de veículo? (1-Carro, 2-Moto, 3-Caminhão)");
-            string tipoEscolhido = Console.ReadLine();
+            string tipoEscolhido = SolicitarTipoVeiculo();
 
             Console.Write("Marca: ");
             string marca = Console.ReadLine();
@@ -103,11 +124,6 @@ namespace AutoCheck.ConsoleApp
                 Console.Write("Capacidade de carga (toneladas): ");
                 double capacidadeCarga = double.Parse(Console.ReadLine());
                 veiculoNovo = new Caminhao(marca, modelo, ano, quilometragem, quantidadeEixos, capacidadeCarga);
-            }
-            else
-            {
-                Console.WriteLine("Tipo inválido. Vistoria cancelada.");
-                return;
             }
 
             Console.WriteLine();
